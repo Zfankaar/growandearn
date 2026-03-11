@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Grow & Earn - Join the Adventure</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;0,900;1,700;1,900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                        "game-purple": "#4c1d95",
+                        "game-blue": "#1e3a8a",
+                        "game-accent": "#22c55e",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .game-gradient {
+            background: radial-gradient(circle at top center, #6d28d9 0%, #1e1b4b 100%);
+        }
+
+        .three-d-input {
+            box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.5), 0 1px 0 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .three-d-button {
+            box-shadow: 0 6px 0 0 #15803d, 0 8px 15px rgba(0, 0, 0, 0.4);
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+
+        .three-d-button:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 0 #15803d, 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .italic-bold {
+            font-style: italic;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        .toggle-3d {
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .toggle-active {
+            background: linear-gradient(to bottom, #ec5b13, #c2410c);
+            color: white !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar {
+            width: 0px;
+        }
+    </style>
+</head>
+
+<body class="bg-background-dark font-display antialiased">
+    <div class="relative flex min-h-screen w-full flex-col game-gradient overflow-x-hidden text-slate-100">
+
+        <div class="flex items-center p-4 justify-between shrink-0">
+            <div
+                class="text-white flex size-12 items-center justify-center rounded-full bg-white/10 backdrop-blur-md cursor-pointer hover:bg-white/20">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </div>
+            <h2 class="text-white text-xl italic-bold pr-12 flex-1 text-center drop-shadow-lg">Grow & Earn</h2>
+        </div>
+
+        <div class="px-6 py-4 shrink-0">
+            <div
+                class="flex h-14 items-center justify-center rounded-2xl bg-black/40 p-1.5 toggle-3d border border-white/10">
+                <div id="login-toggle" onclick="showForm('login')"
+                    class="flex h-full grow items-center justify-center rounded-xl text-white/50 text-sm italic-bold cursor-pointer transition-all">
+                    <span>Login</span>
+                </div>
+                <div id="signup-toggle" onclick="showForm('signup')"
+                    class="flex h-full grow items-center justify-center rounded-xl toggle-active text-white text-sm italic-bold cursor-pointer transition-all">
+                    <span>Signup</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="px-6 py-2 text-center shrink-0">
+            <h1 id="main-heading" class="text-white italic-bold text-3xl leading-tight drop-shadow-lg">
+                Join the <span class="text-primary">Adventure</span>
+            </h1>
+            <p id="sub-heading" class="text-white/70 text-sm font-medium">Create your account and start earning</p>
+        </div>
+
+        <div class="flex-1 overflow-y-auto px-6 py-4 max-w-md mx-auto w-full">
+
+            <!-- Signup Form Section -->
+            <div id="signup-form-section" class="space-y-4">
+                <div class="space-y-1">
+                    <label class="text-white/90 text-[10px] italic-bold ml-1">Full Name</label>
+                    <div class="relative">
+                        <input type="text" id="signup-fullname"
+                            class="w-full h-12 px-4 rounded-xl bg-indigo-950/50 border-2 border-indigo-400/30 text-white placeholder:text-white/20 focus:outline-none focus:border-primary/70 three-d-input font-bold italic"
+                            placeholder="Enter Full Name">
+                        <span
+                            class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-white/30 text-xl">person</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="space-y-1">
+                        <label class="text-white/90 text-[10px] italic-bold ml-1">Username</label>
+                        <input type="text" id="signup-username"
+                            class="w-full h-12 px-4 rounded-xl bg-indigo-950/50 border-2 border-indigo-400/30 text-white placeholder:text-white/20 focus:outline-none focus:border-primary/70 three-d-input font-bold italic text-sm"
+                            placeholder="@username">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-white/90 text-[10px] italic-bold ml-1">Phone</label>
+                        <input type="tel" id="signup-phone"
+                            class="w-full h-12 px-4 rounded-xl bg-indigo-950/50 border-2 border-indigo-400/30 text-white placeholder:text-white/20 focus:outline-none focus:border-primary/70 three-d-input font-bold italic text-sm"
+                            placeholder="+92...">
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-white/90 text-[10px] italic-bold ml-1">Email Address</label>
+                    <div class="relative">
+                        <input type="email" id="signup-email"
+                            class="w-full h-12 px-4 rounded-xl bg-indigo-950/50 border-2 border-indigo-400/30 text-white placeholder:text-white/20 focus:outline-none focus:border-primary/70 three-d-input font-bold italic"
+                            placeholder="hero@gmail.com">
+                        <span
+                            class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-white/30 text-xl">mail</span>
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-white/90 text-[10px] italic-bold ml-1">Password</label>
+                    <div class="relative">
+                        <input type="password" id="signup-password"
+                            class="w-full h-12 px-4 rounded-xl bg-indigo-950/50 border-2 border-indigo-400/30 text-white placeholder:text-white/20 focus:outline-none focus:border-primary/70 three-d-input font-bold italic"
+                            placeholder="••••••••">
+                        <span
+                            class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-white/30 text-xl">lock</span>
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-white/90 text-[10px] italic-bold ml-1">Confirm password</label>
+                    <div class="relative">
+                        <input type="password" id="signup-confirm"
+                            class="w-full h-12 px-4 rounded-xl bg-indigo-950/50 border-2 border-indigo-400/30 text-white placeholder:text-white/20 focus:outline-none focus:border-primary/70 three-d-input font-bold italic"
+                            placeholder="••••••••">
+                        <span
+                            class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-white/30 text-xl">lock</span>
+                    </div>
+                </div>
+                <button onclick="handleSignup()"
+                    class="w-full h-14 mt-4 rounded-2xl bg-gradient-to-b from-game-accent to-green-700 text-white italic-bold text-lg three-d-button flex items-center justify-center gap-2 border-t border-white/30">
+                    Create my Account <span class="material-symbols-outlined">rocket_launch</span>
+                </button>
+                <p class="text-center text-white/40 text-[10px] italic pt-2">
+                    By joining, you agree to our <a href="javascript:void(0)" onclick="toggleModal()"
+                        class="text-primary underline">Term & Condition</a> & <a href="javascript:void(0)"
+                        onclick="toggleModal()" class="text-primary underline">Privacy Policy</a>
+                </p>
+            </div>
+
+            <!-- Login Form Section -->
+            <div id="login-form-section" class="hidden space-y-5 pt-4">
+                <div class="space-y-1">
+                    <label class="text-white/90 text-[10px] italic-bold ml-1">Username / Phone / Email</label>
+                    <div class="relative">
+                        <input type="text" id="login-identifier"
+                            class="w-full h-14 px-4 rounded-xl bg-indigo-950/50 border-2 border-indigo-400/30 text-white focus:outline-none focus:border-primary/70 three-d-input font-bold italic"
+                            placeholder="@username / Phone / Email">
+                        <span
+                            class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-white/30">person</span>
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <div class="flex justify-between items-center">
+                        <label class="text-white/90 text-[10px] italic-bold ml-1">Password</label>
+                        <a href="#" class="text-primary text-[10px] italic-bold underline">Forgot password?</a>
+                    </div>
+                    <div class="relative">
+                        <input type="password" id="login-password"
+                            class="w-full h-14 px-4 rounded-xl bg-indigo-950/50 border-2 border-indigo-400/30 text-white focus:outline-none focus:border-primary/70 three-d-input font-bold italic"
+                            placeholder="••••••••">
+                        <span
+                            class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-white/30">lock</span>
+                    </div>
+                </div>
+                <button onclick="handleLogin()"
+                    class="w-full h-14 rounded-2xl bg-gradient-to-b from-primary to-[#c2410c] text-white italic-bold text-lg three-d-button border-t border-white/30"
+                    style="box-shadow: 0 6px 0 0 #9a3412;">
+                    Open my Account
+                </button>
+                
+                <!-- Add Referral Code for existing users -->
+                <div class="border-t border-white/10 pt-4 mt-4">
+                    <p class="text-white/50 text-[10px] text-center mb-3">Have a referral code? Add it here</p>
+                    <div class="flex gap-2">
+                        <input type="text" id="existing-user-ref-code"
+                            class="flex-1 h-12 px-4 rounded-xl bg-indigo-950/50 border-2 border-indigo-400/30 text-white focus:outline-none focus:border-primary/70 font-bold italic uppercase"
+                            placeholder="Enter code">
+                        <button onclick="addReferralForExistingUser()"
+                            class="h-12 px-6 rounded-xl bg-game-accent text-white font-bold text-sm">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Referral Step (Integrated from existing logic) -->
+            <div id="referral-form-section" class="hidden space-y-6 pt-4">
+                <div class="text-center mb-6">
+                    <div
+                        class="size-20 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-primary/30">
+                        <span class="material-symbols-outlined text-primary text-4xl">group_add</span>
+                    </div>
+                    <h3 class="text-white italic-bold text-xl">Verify Referral</h3>
+                    <p class="text-white/60 text-xs">Enter your friend's referral code to unlock rewards</p>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-white/90 text-[10px] italic-bold ml-1">Referral Code</label>
+                    <div class="relative">
+                        <input type="text" id="ref-code"
+                            class="w-full h-14 px-4 rounded-xl bg-indigo-950/50 border-2 border-indigo-400/30 text-white focus:outline-none focus:border-primary/70 three-d-input font-bold italic uppercase text-center tracking-widest"
+                            placeholder="G&E-XXXX">
+                        <span
+                            class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-white/30">confirmation_number</span>
+                    </div>
+                </div>
+                <button onclick="handleReferral()"
+                    class="w-full h-14 rounded-2xl bg-gradient-to-b from-primary to-[#c2410c] text-white italic-bold text-lg three-d-button border-t border-white/30"
+                    style="box-shadow: 0 6px 0 0 #9a3412;">
+                    Complete Registration
+                </button>
+            </div>
+        </div>
+
+        <div id="terms-modal"
+            class="fixed inset-0 z-50 hidden items-center justify-center p-6 bg-black/80 backdrop-blur-sm">
+            <div
+                class="bg-indigo-950 border-2 border-primary rounded-3xl w-full max-w-sm max-h-[70vh] flex flex-col shadow-2xl">
+                <div class="p-6 overflow-y-auto">
+                    <h3 class="text-primary italic-bold text-xl mb-4">Game Rules & Earnings Pact</h3>
+                    <div class="text-white/70 text-xs space-y-3 leading-relaxed">
+                        <p><strong class="text-white">1. Real Heroes Only:</strong> Each user can only have one account.
+                            Multi-accounting will result in a permanent ban and forfeiture of earnings.</p>
+                        <p><strong class="text-white">2. Fair Play:</strong> Use of bots, auto-clickers, or any hacking
+                            tools to manipulate earnings is strictly forbidden.</p>
+                        <p><strong class="text-white">3. Payouts:</strong> Earnings are credited after verification.
+                            Minimum withdrawal limits apply as per your region.</p>
+                        <p><strong class="text-white">4. Data Safety:</strong> Your secret password and personal data
+                            are encrypted. We never share your data with 3rd-party villains.</p>
+                    </div>
+                </div>
+                <button onclick="toggleModal()"
+                    class="m-6 bg-primary text-white italic-bold py-3 rounded-xl border-t border-white/30 shadow-lg">I
+                    Understand</button>
+            </div>
+        </div>
+
+        <div class="fixed inset-0 pointer-events-none z-[-1] opacity-30">
+            <div class="absolute top-[10%] left-[-10%] w-64 h-64 bg-primary rounded-full blur-[100px]"></div>
+            <div class="absolute bottom-[10%] right-[-10%] w-80 h-80 bg-game-blue rounded-full blur-[120px]"></div>
+        </div>
+    </div>
+
+    <script src="js/toast.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

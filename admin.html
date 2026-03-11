@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Grow & Earn - Admin Console</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-dark": "#221610",
+                        "accent-purple": "#40204b",
+                        "deep-purple": "#1e0f24",
+                        "card-purple": "#2d1736",
+                        "text-soft": "#bd8dce",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .three-d-button {
+            box-shadow: 0 4px 0px 0px #b0440e;
+            transition: all 0.1s ease;
+        }
+
+        .three-d-button:active {
+            box-shadow: 0 0px 0px 0px #b0440e;
+            transform: translateY(4px);
+        }
+
+        .vibrant-gradient {
+            background: radial-gradient(circle at top right, #40204b, #1e0f24);
+        }
+
+        .tab-active {
+            border-bottom: 4px solid #ec5b13;
+            color: #ec5b13 !important;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ec5b13;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body class="bg-deep-purple font-display text-slate-100 antialiased min-h-screen">
+    <div class="vibrant-gradient min-h-screen flex flex-col p-6 max-w-6xl mx-auto shadow-2xl border-x border-white/5">
+
+        <!-- Header -->
+        <header class="flex items-center justify-between mb-8 border-b border-white/10 pb-6">
+            <div>
+                <h1 class="text-3xl font-black italic uppercase tracking-tighter text-white">Admin <span
+                        class="text-primary">Vault</span></h1>
+                <p class="text-text-soft text-xs font-bold uppercase tracking-widest">Growth & Earning Control Terminal
+                </p>
+            </div>
+            <div class="flex gap-4">
+                <button onclick="location.reload()"
+                    class="three-d-button bg-accent-purple/50 px-6 py-2 rounded-xl text-xs font-bold uppercase">Refresh
+                    Terminal</button>
+                <button onclick="window.location.href='dashboard.html'"
+                    class="three-d-button bg-primary px-6 py-2 rounded-xl text-xs font-bold uppercase">Public
+                    View</button>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex gap-8 mb-8 border-b border-white/5 pb-2">
+            <button onclick="switchTab('users')" id="tab-users"
+                class="tab-btn px-4 pb-2 text-sm font-bold uppercase tracking-wider text-text-soft tab-active">User
+                Records</button>
+            <button onclick="switchTab('tasks')" id="tab-tasks"
+                class="tab-btn px-4 pb-2 text-sm font-bold uppercase tracking-wider text-text-soft">Manage
+                Missions</button>
+            <button onclick="switchTab('submissions')" id="tab-submissions"
+                class="tab-btn px-4 pb-2 text-sm font-bold uppercase tracking-wider text-text-soft">Verification
+                Desk</button>
+            <button onclick="switchTab('withdrawals')" id="tab-withdrawals"
+                class="tab-btn px-4 pb-2 text-sm font-bold uppercase tracking-wider text-text-soft">Withdrawals</button>
+        </nav>
+
+        <!-- Tab: User Records -->
+        <div id="section-users" class="tab-section space-y-6">
+            <div class="grid grid-cols-3 gap-4 mb-6">
+                <div class="bg-card-purple p-6 rounded-2xl border border-white/5 flex flex-col justify-center">
+                    <p class="text-[10px] font-bold text-text-soft uppercase">Total Legends</p>
+                    <h3 id="stat-users" class="text-4xl font-black text-white">0</h3>
+                </div>
+                <div class="bg-card-purple p-6 rounded-2xl border border-white/5 flex flex-col justify-center">
+                    <p class="text-[10px] font-bold text-text-soft uppercase">Circulating Wealth</p>
+                    <h3 id="stat-coins" class="text-4xl font-black text-primary">0 <span class="text-xs">Coins</span>
+                    </h3>
+                </div>
+            </div>
+
+            <div class="bg-card-purple rounded-3xl overflow-hidden border border-white/10 shadow-xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="bg-black/40 text-[10px] font-bold text-text-soft uppercase">
+                            <tr>
+                                <th class="p-4 border-b border-white/5">Hero Profile</th>
+                                <th class="p-4 border-b border-white/5">Vault Holdings</th>
+                                <th class="p-4 border-b border-white/5">Legacy Code</th>
+                                <th class="p-4 border-b border-white/5">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <!-- User rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Manage Missions -->
+        <div id="section-tasks" class="tab-section hidden space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Add Task Form -->
+                <div class="bg-card-purple p-8 rounded-3xl border border-white/10 shadow-2xl">
+                    <h3 class="text-xl font-black italic uppercase text-white mb-6">Forge New Mission</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-[10px] font-bold text-text-soft uppercase ml-1">Mission Category</label>
+                            <select id="new-task-category" onchange="handleCategoryChange()"
+                                class="w-full h-12 bg-black/30 border border-white/10 rounded-xl px-4 text-white text-sm focus:outline-none focus:border-primary">
+                                <option value="videos">Watch Videos</option>
+                                <option value="ads">Watch Ads</option>
+                                <option value="social">Social Follow</option>
+                                <option value="signup">Signups</option>
+                                <option value="referral">Members</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-text-soft uppercase ml-1">Mission Title</label>
+                            <input type="text" id="new-task-title" placeholder="e.g. Subscribe our YouTube Channel"
+                                class="w-full h-12 bg-black/30 border border-white/10 rounded-xl px-4 text-white text-sm focus:outline-none focus:border-primary">
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-text-soft uppercase ml-1">Reward (Coins)</label>
+                            <input type="number" id="new-task-reward" placeholder="50"
+                                class="w-full h-12 bg-black/30 border border-white/10 rounded-xl px-4 text-white text-sm focus:outline-none focus:border-primary">
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-text-soft uppercase ml-1">Target Link</label>
+                            <input type="url" id="new-task-link" placeholder="https://youtube.com/..."
+                                class="w-full h-12 bg-black/30 border border-white/10 rounded-xl px-4 text-white text-sm focus:outline-none focus:border-primary">
+                        </div>
+                        <div id="instruction-field">
+                            <label class="text-[10px] font-bold text-text-soft uppercase ml-1">Instructions for
+                                Hero</label>
+                            <textarea id="new-task-instr"
+                                placeholder="Watch full video and take a screenshot of your subscription."
+                                class="w-full h-24 bg-black/30 border border-white/10 rounded-xl p-4 text-white text-sm focus:outline-none focus:border-primary"></textarea>
+                        </div>
+                        <div
+                            class="flex items-center justify-between bg-black/30 p-4 border border-white/10 rounded-xl">
+                            <div>
+                                <h4 class="text-white text-sm font-bold">Require Proof (Screenshot)</h4>
+                                <p class="text-[10px] text-text-soft">If unchecked, users are rewarded instantly on
+                                    click (Auto-Approve).</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="new-task-requires-proof" class="sr-only peer" checked>
+                                <div
+                                    class="w-11 h-6 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary">
+                                </div>
+                            </label>
+                        </div>
+                        <button onclick="addTask()"
+                            class="three-d-button w-full h-14 bg-primary rounded-2xl text-white font-black italic uppercase tracking-tighter shadow-lg shadow-primary/20">Authorize
+                            Mission</button>
+                    </div>
+                </div>
+
+                <!-- Existing Tasks List -->
+                <div class="bg-card-purple p-8 rounded-3xl border border-white/10 shadow-2xl flex flex-col">
+                    <h3 class="text-xl font-black italic uppercase text-white mb-6">Active Missions</h3>
+                    <div id="tasks-list" class="flex-1 overflow-y-auto space-y-4 max-h-[600px] pr-2 custom-scrollbar">
+                        <!-- Task list items -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Verification Desk -->
+        <div id="section-submissions" class="tab-section hidden space-y-6">
+            <h3 class="text-xl font-black italic uppercase text-white">Pending Proofs</h3>
+            <div id="submissions-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Proof cards -->
+            </div>
+        </div>
+
+        <!-- Tab: Withdrawals -->
+        <div id="section-withdrawals" class="tab-section hidden space-y-6">
+            <h3 class="text-xl font-black italic uppercase text-white">Withdrawal <span
+                    class="text-primary">Requests</span></h3>
+            <p class="text-text-soft text-xs">All withdrawal requests. Approve or reject within 24 hours.</p>
+            <div id="withdrawals-admin-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Withdrawal cards injected by JS -->
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const API_URL = '/api';
+
+        async function fetchData(endpoint) {
+            try {
+                const response = await fetch(API_URL + endpoint);
+                if (!response.ok) return [];
+                return await response.json();
+            } catch (e) {
+                console.error('fetchData error:', e);
+                return [];
+            }
+        }
+
+        async function postData(endpoint, data) {
+            const response = await fetch(API_URL + endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            return await response.json();
+        }
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+
+            document.getElementById('section-' + tabId).classList.remove('hidden');
+            document.getElementById('tab-' + tabId).classList.add('tab-active');
+
+            if (tabId === 'users') loadUsers();
+            if (tabId === 'tasks') loadTasks();
+            if (tabId === 'submissions') loadSubmissions();
+            if (tabId === 'withdrawals') loadAdminWithdrawals();
+        }
+
+        // --- Users Tab Logic ---
+        async function loadUsers() {
+            const users = await fetchData('/admin/users');
+            const tbody = document.getElementById('users-table-body');
+            tbody.innerHTML = '';
+
+            let totalCoins = 0;
+            document.getElementById('stat-users').innerText = users.length;
+
+            users.forEach(user => {
+                totalCoins += (user.points || 0);
+                const row = `
+                <tr class="hover:bg-white/5 border-b border-white/5 group">
+                    <td class="p-6">
+                        <div class="flex items-center gap-4">
+                            <div class="size-12 rounded-2xl bg-primary/20 text-primary border border-primary/30 flex items-center justify-center font-black italic">
+                                ${user.fullname.charAt(0)}
+                            </div>
+                            <div>
+                                <p class="font-black italic text-md group-hover:text-primary transition-all">${user.fullname}</p>
+                                <p class="text-[10px] font-bold text-text-soft uppercase tracking-tighter">@${user.username} | ${user.phone || 'NO PHONE'}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="p-6">
+                        <p class="font-black italic text-xl text-primary">${user.points || 0} <span class="text-[10px] text-text-soft">COINS</span></p>
+                        <p class="text-[10px] font-bold text-green-400 uppercase">PKR ${user.balance || 0}</p>
+                    </td>
+                    <td class="p-6">
+                        <code class="bg-black/20 px-3 py-1 rounded-lg text-xs font-bold text-text-soft border border-white/5">${user.referral_code}</code>
+                        <p class="text-[9px] text-white/30 mt-1 uppercase">REFERRED BY: ${user.referred_by || 'DIRECT'}</p>
+                    </td>
+                    <td class="p-6">
+                        <button class="text-red-500 hover:text-red-400 transition-colors">
+                            <span class="material-symbols-outlined">delete_forever</span>
+                        </button>
+                    </td>
+                </tr>
+            `;
+                tbody.innerHTML += row;
+            });
+            document.getElementById('stat-coins').innerText = totalCoins;
+        }
+
+        // --- Tasks Tab Logic ---
+        async function loadTasks() {
+            const tasks = await fetchData('/admin/tasks/available');
+            const list = document.getElementById('tasks-list');
+            list.innerHTML = '';
+
+            tasks.forEach(task => {
+                list.innerHTML += `
+                <div class="bg-black/30 p-5 rounded-2xl border border-white/5 flex justify-between items-center group">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="bg-primary/20 text-primary text-[8px] font-black uppercase px-2 py-0.5 rounded-full border border-primary/20">${task.category}</span>
+                            <span class="text-green-400 text-[8px] font-black uppercase">+${task.reward_coins} Coins</span>
+                        </div>
+                        <h4 class="font-black italic text-md text-white group-hover:text-primary transition-all">${task.title}</h4>
+                        <p class="text-[10px] text-text-soft italic max-w-xs truncate">${task.instruction}</p>
+                    </div>
+                    <button class="text-white/20 hover:text-red-500 transition-all">
+                        <span class="material-symbols-outlined">delete</span>
+                    </button>
+                </div>
+            `;
+            });
+        }
+
+        async function addTask() {
+            const task = {
+                category: document.getElementById('new-task-category').value,
+                title: document.getElementById('new-task-title').value,
+                reward_coins: parseInt(document.getElementById('new-task-reward').value) || 0,
+                link: document.getElementById('new-task-link').value,
+                instruction: document.getElementById('new-task-instr').value,
+                requires_proof: document.getElementById('new-task-requires-proof').checked
+            };
+
+            if (!task.title) return alert('Mission Title required');
+
+            const res = await postData('/admin/tasks/add', task);
+            if (res.success) {
+                alert('Mission Forged Successfully!');
+                document.getElementById('new-task-title').value = '';
+                document.getElementById('new-task-reward').value = '';
+                document.getElementById('new-task-link').value = '';
+                document.getElementById('new-task-instr').value = '';
+                document.getElementById('new-task-requires-proof').checked = true;
+                handleCategoryChange(); // Reset fields visually
+                loadTasks();
+            }
+        }
+
+        function handleCategoryChange() {
+            const cat = document.getElementById('new-task-category').value;
+            const proofToggle = document.getElementById('new-task-requires-proof');
+            const instrField = document.getElementById('instruction-field');
+
+            if (cat === 'ads' || cat === 'referral') {
+                proofToggle.checked = false;
+                instrField.style.display = 'none';
+            } else {
+                proofToggle.checked = true;
+                instrField.style.display = 'block';
+            }
+        }
+
+        // --- Submissions Tab Logic ---
+        async function loadSubmissions() {
+            const pending = await fetchData('/admin/submissions/pending');
+            const list = document.getElementById('submissions-list');
+            list.innerHTML = '';
+
+            if (pending.length === 0) {
+                list.innerHTML = '<div class="col-span-full py-20 text-center opacity-30"><span class="material-symbols-outlined text-6xl">verified_user</span><p class="mt-2 font-black italic uppercase">All Proofs Verified</p></div>';
+                return;
+            }
+
+            pending.forEach(sub => {
+                list.innerHTML += `
+                <div class="bg-card-purple rounded-3xl overflow-hidden border border-white/10 flex flex-col shadow-2xl">
+                    <img src="${sub.screenshot_path}" class="w-full h-48 object-cover cursor-zoom-in" onclick="window.open('${sub.screenshot_path}')">
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h4 class="font-black italic text-white uppercase tracking-tighter mb-0.5">@${sub.username}</h4>
+                                <p class="text-[10px] text-text-soft font-bold uppercase">${sub.task_title || sub.task_type}</p>
+                            </div>
+                            <span class="text-green-400 font-black italic">+${sub.reward_coins || 0}</span>
+                        </div>
+                        <div class="mt-auto flex gap-3">
+                            <button onclick="verifySubmission(${sub.id}, 'rejected')" class="flex-1 py-2 rounded-xl bg-red-500/20 text-red-500 font-bold text-[10px] uppercase border border-red-500/30 hover:bg-red-500 hover:text-white transition-all">Reject</button>
+                            <button onclick="verifySubmission(${sub.id}, 'approved', ${sub.reward_coins || 0})" class="flex-1 py-2 rounded-xl bg-green-500 text-white font-bold text-[10px] uppercase border border-white/20 transition-all hover:brightness-110">Approve</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            });
+        }
+
+        async function verifySubmission(id, status, reward) {
+            if (!confirm(`Are you sure you want to ${status}?`)) return;
+
+            const res = await postData('/admin/submissions/verify', {
+                submissionId: id,
+                status: status,
+                rewardCoins: reward
+            });
+
+            if (res.success) {
+                loadSubmissions();
+            } else {
+                alert(res.error);
+            }
+        }
+
+        // --- Withdrawals Tab Logic ---
+        async function loadAdminWithdrawals() {
+            const items = await fetchData('/admin/withdrawals');
+            const list = document.getElementById('withdrawals-admin-list');
+            list.innerHTML = '';
+
+            if (items.length === 0) {
+                list.innerHTML = '<div class="col-span-full py-20 text-center opacity-30"><span class="material-symbols-outlined text-6xl">account_balance_wallet</span><p class="mt-2 font-black italic uppercase">No Withdrawal Requests</p></div>';
+                return;
+            }
+
+            items.forEach(w => {
+                let statusBadge = '';
+                if (w.status === 'pending') statusBadge = '<span class="bg-yellow-500/20 text-yellow-400 text-[8px] font-black uppercase px-2 py-0.5 rounded-full border border-yellow-500/20">PENDING</span>';
+                else if (w.status === 'approved') statusBadge = '<span class="bg-green-500/20 text-green-400 text-[8px] font-black uppercase px-2 py-0.5 rounded-full border border-green-500/20">APPROVED</span>';
+                else statusBadge = '<span class="bg-red-500/20 text-red-400 text-[8px] font-black uppercase px-2 py-0.5 rounded-full border border-red-500/20">REJECTED</span>';
+
+                const date = new Date(w.created_at).toLocaleString();
+
+                list.innerHTML += `
+                <div class="bg-card-purple rounded-3xl overflow-hidden border border-white/10 flex flex-col shadow-2xl">
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h4 class="font-black italic text-white uppercase tracking-tighter mb-0.5">@${w.username}</h4>
+                                <p class="text-[10px] text-text-soft font-bold uppercase">${w.fullname}</p>
+                            </div>
+                            ${statusBadge}
+                        </div>
+                        <div class="bg-black/30 p-3 rounded-xl border border-white/5 space-y-1 mb-3">
+                            <p class="text-white font-black text-xl italic">${w.amount} <span class="text-xs text-text-soft">PKR</span></p>
+                            <p class="text-[10px] text-text-soft"><strong class="text-white/70">Method:</strong> ${w.payment_method}</p>
+                            <p class="text-[10px] text-text-soft"><strong class="text-white/70">Title:</strong> ${w.account_title}</p>
+                            <p class="text-[10px] text-text-soft"><strong class="text-white/70">Number:</strong> ${w.account_number}</p>
+                            <p class="text-[10px] text-text-soft"><strong class="text-white/70">Location:</strong> ${w.location_data}</p>
+                            <p class="text-[10px] text-white/30">${date}</p>
+                        </div>
+                        ${w.status === 'pending' ? `
+                        <div class="mt-auto flex gap-3">
+                            <button onclick="handleWithdrawal(${w.id}, 'rejected')" class="flex-1 py-2 rounded-xl bg-red-500/20 text-red-500 font-bold text-[10px] uppercase border border-red-500/30 hover:bg-red-500 hover:text-white transition-all">Reject</button>
+                            <button onclick="handleWithdrawal(${w.id}, 'approved')" class="flex-1 py-2 rounded-xl bg-green-500 text-white font-bold text-[10px] uppercase border border-white/20 transition-all hover:brightness-110">Approve</button>
+                        </div>
+                        ` : ''}
+                    </div>
+                </div>
+                `;
+            });
+        }
+
+        async function handleWithdrawal(id, status) {
+            if (!confirm(`Are you sure you want to ${status} this withdrawal?`)) return;
+            const res = await postData('/admin/withdrawals/status', { withdrawalId: id, status });
+            if (res.success) {
+                alert(res.message);
+                loadAdminWithdrawals();
+            } else {
+                alert(res.error || 'Failed');
+            }
+        }
+
+        // Init
+        window.onload = loadUsers;
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Grow & Earn - Mission Center</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "accent-purple": "#40204b",
+                        "deep-purple": "#1e0f24",
+                        "card-purple": "#2d1736",
+                        "text-soft": "#bd8dce",
+                    },
+                    fontFamily: { "display": ["Public Sans"] },
+                },
+            },
+        }
+    </script>
+    <style>
+        .three-d-card {
+            box-shadow: 0 8px 0px 0px rgba(0, 0, 0, 0.3), 0 0 20px rgba(236, 91, 19, 0.1);
+            transform: perspective(1000px) rotateX(2deg);
+        }
+
+        .three-d-button {
+            box-shadow: 0 4px 0px 0px #b0440e;
+            transition: all 0.1s ease;
+        }
+
+        .three-d-button:active {
+            box-shadow: 0 0px 0px 0px #b0440e;
+            transform: translateY(4px);
+        }
+
+        .vibrant-gradient {
+            background: radial-gradient(circle at top right, #40204b, #1e0f24);
+        }
+
+        .category-active {
+            background-color: #ec5b13 !important;
+            color: white !important;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 0;
+        }
+    </style>
+</head>
+
+<body class="bg-deep-purple font-display text-slate-100 antialiased">
+    <div class="relative flex h-screen w-full flex-col vibrant-gradient overflow-hidden max-w-md mx-auto shadow-2xl">
+
+        <header class="flex items-center p-4 pb-2 justify-between shrink-0">
+            <div onclick="window.location.href='dashboard.html'"
+                class="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-purple/50 text-white cursor-pointer">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </div>
+            <h2 class="text-white text-lg font-bold italic-bold tracking-tight flex-1 text-center">Earning Center</h2>
+            <div class="w-10"></div>
+        </header>
+
+        <div class="px-4 py-2 shrink-0">
+            <h1 class="text-white text-2xl font-black uppercase italic tracking-tighter">Daily Missions</h1>
+            <p class="text-text-soft text-xs font-medium mt-1">Select a category and power up your vault!</p>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="flex gap-2 overflow-x-auto px-4 py-4 shrink-0 custom-scrollbar">
+            <button onclick="loadTasks('videos')"
+                class="category-btn shrink-0 px-5 py-2.5 rounded-xl bg-card-purple border border-white/5 text-[10px] font-black uppercase tracking-wider transition-all category-active"
+                data-category="videos">Videos</button>
+            <button onclick="loadTasks('ads')"
+                class="category-btn shrink-0 px-5 py-2.5 rounded-xl bg-card-purple border border-white/5 text-[10px] font-black uppercase tracking-wider transition-all"
+                data-category="ads">Ads</button>
+            <button onclick="loadTasks('social')"
+                class="category-btn shrink-0 px-5 py-2.5 rounded-xl bg-card-purple border border-white/5 text-[10px] font-black uppercase tracking-wider transition-all"
+                data-category="social">Social</button>
+            <button onclick="loadTasks('signup')"
+                class="category-btn shrink-0 px-5 py-2.5 rounded-xl bg-card-purple border border-white/5 text-[10px] font-black uppercase tracking-wider transition-all"
+                data-category="signup">Signups</button>
+            <button onclick="loadTasks('referral')"
+                class="category-btn shrink-0 px-5 py-2.5 rounded-xl bg-card-purple border border-white/5 text-[10px] font-black uppercase tracking-wider transition-all"
+                data-category="referral">Members</button>
+        </div>
+
+        <main id="tasks-container" class="flex-1 overflow-y-auto px-4 py-2 space-y-4 pb-10 custom-scrollbar">
+            <!-- Missions load here -->
+        </main>
+
+        <!-- Bottom Nav -->
+        <nav class="flex gap-2 border-t border-accent-purple bg-card-purple px-4 pb-6 pt-3 shrink-0">
+            <a class="flex flex-1 flex-col items-center justify-end gap-1 text-text-soft" href="dashboard.html">
+                <span class="material-symbols-outlined text-[24px]">house</span>
+                <p class="text-[9px] font-bold uppercase">Home</p>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-end gap-1 text-white" href="tasks.html">
+                <span class="material-symbols-outlined text-[24px]"
+                    style="font-variation-settings: 'FILL' 1">list_alt</span>
+                <p class="text-[9px] font-bold uppercase">Tasks</p>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-end gap-1 text-text-soft" href="#"
+                onclick="copyReferral()">
+                <span class="material-symbols-outlined text-[24px]">share</span>
+                <p class="text-[9px] font-bold uppercase">Share</p>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-end gap-1 text-text-soft" href="#">
+                <span class="material-symbols-outlined text-[24px]">account_balance_wallet</span>
+                <p class="text-[9px] font-bold uppercase">Wallet</p>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-end gap-1 text-text-soft" href="#">
+                <span class="material-symbols-outlined text-[24px]">person</span>
+                <p class="text-[9px] font-bold uppercase">Profile</p>
+            </a>
+        </nav>
+
+        <!-- Proof Modal -->
+        <div id="proof-modal"
+            class="fixed inset-0 z-[100] hidden items-center justify-center p-6 bg-black/80 backdrop-blur-sm">
+            <div
+                class="bg-card-purple border-2 border-primary rounded-3xl w-full max-w-sm flex flex-col shadow-2xl p-6">
+                <h3 class="text-white font-black italic text-xl mb-1 uppercase tracking-tighter" id="modal-task-title">
+                    Submit Proof</h3>
+                <p class="text-text-soft text-[10px] font-bold mb-4" id="modal-task-instr"></p>
+                <input type="hidden" id="current-task-id">
+                <div class="space-y-4">
+                    <label
+                        class="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-white/10 rounded-2xl bg-black/30 hover:bg-black/50 transition-all cursor-pointer group">
+                        <span
+                            class="material-symbols-outlined text-4xl text-primary/50 group-hover:text-primary transition-colors">cloud_upload</span>
+                        <p id="file-name" class="text-[9px] font-black italic text-white/40 mt-2 uppercase">Selection
+                            Screenshot</p>
+                        <input type="file" id="proof-ss" class="hidden" accept="image/*"
+                            onchange="document.getElementById('file-name').innerText = this.files[0].name" />
+                    </label>
+                    <div class="flex gap-3">
+                        <button onclick="closeModal()"
+                            class="flex-1 py-3 rounded-xl bg-white/5 text-white font-black italic text-[10px] uppercase">Cancel</button>
+                        <button id="modal-submit-btn" onclick="submitTaskProof()"
+                            class="three-d-button flex-1 py-3 rounded-xl bg-primary text-white font-black italic text-[10px] uppercase">Verify</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/toast.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/tasks.js"></script>
+</body>
+
+</html>

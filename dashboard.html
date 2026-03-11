@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Grow & Earn - Power House</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-dark": "#221610",
+                        "game-purple": "#4c1d95",
+                        "game-blue": "#1e3a8a",
+                        "game-accent": "#22c55e",
+                    },
+                    fontFamily: { "display": ["Public Sans", "sans-serif"] },
+                },
+            },
+        }
+    </script>
+    <style>
+        .game-gradient {
+            background: radial-gradient(circle at top center, #6d28d9 0%, #1e1b4b 100%);
+        }
+
+        .three-d-card {
+            box-shadow: 0 8px 0px 0px rgba(0, 0, 0, 0.3), 0 0 20px rgba(76, 29, 149, 0.2);
+            transform: perspective(1000px) rotateX(2deg);
+        }
+
+        .three-d-button {
+            box-shadow: 0 6px 0 0 #15803d, 0 8px 15px rgba(0, 0, 0, 0.4);
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+
+        .three-d-button:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 0 #15803d, 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .italic-bold {
+            font-style: italic;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        .category-active {
+            background: linear-gradient(to bottom, #ec5b13, #c2410c) !important;
+            color: white !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5) !important;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 0;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Spin Wheel Animation */
+        .spin-wheel {
+            transition: transform 4.5s cubic-bezier(0.12, 0.85, 0.15, 1);
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 6px solid #e2e8f0;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 0, 0, 0.5);
+            background: conic-gradient(from -22.5deg,
+                    #f43f5e 0 45deg,
+                    #f97316 45 90deg,
+                    #eab308 90 135deg,
+                    #22c55e 135 180deg,
+                    #06b6d4 180 225deg,
+                    #3b82f6 225 270deg,
+                    #a855f7 270 315deg,
+                    #ec4899 315 360deg);
+            position: relative;
+        }
+
+        .spin-wheel::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, #fff 40%, #cbd5e1 100%);
+            border-radius: 50%;
+            border: 4px solid #f8fafc;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+            z-index: 10;
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 16px solid transparent;
+            border-right: 16px solid transparent;
+            border-top: 32px solid #f8fafc;
+            z-index: 20;
+            filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+        }
+    </style>
+</head>
+
+<body class="bg-background-dark font-display text-slate-100 antialiased">
+    <div class="relative flex h-screen w-full flex-col game-gradient overflow-hidden max-w-md mx-auto shadow-2xl">
+
+        <header class="flex items-center p-4 pb-2 justify-between shrink-0">
+            <h2 id="header-title" class="text-white text-xl italic-bold tracking-tighter drop-shadow-lg">Grow & Earn
+            </h2>
+            <button onclick="logout()"
+                class="flex size-10 items-center justify-center rounded-full bg-white/10 backdrop-blur-md cursor-pointer hover:bg-white/20 text-white">
+                <span class="material-symbols-outlined">logout</span>
+            </button>
+        </header>
+
+        <!-- VIEWS WRAPPER -->
+        <main class="flex-1 overflow-y-auto custom-scrollbar relative z-10">
+
+            <!-- HOME VIEW -->
+            <section id="view-home" class="tab-content active px-4 py-6 space-y-6">
+                <!-- Balance Card -->
+                <div
+                    class="three-d-card bg-indigo-950/70 rounded-[2.5rem] p-7 border border-indigo-400/50 relative overflow-hidden shadow-[0_15px_30px_rgba(30,27,75,0.6)]">
+                    <div
+                        class="absolute -top-10 -right-10 size-48 bg-gradient-to-br from-primary/30 to-purple-500/20 rounded-full blur-[50px]">
+                    </div>
+                    <div class="absolute -bottom-10 -left-10 size-40 bg-game-blue/40 rounded-full blur-[40px]"></div>
+                    <p class="text-[11px] font-bold text-primary tracking-[0.2em] relative z-10 uppercase">Available
+                        Vault Balance</p>
+                    <h1 id="balance-display"
+                        class="text-4xl italic-bold mt-2 bg-clip-text text-transparent bg-gradient-to-br from-white to-indigo-200 drop-shadow-md tracking-tighter relative z-10">
+                        PKR 0.00</h1>
+                    <div class="flex gap-4 mt-6 relative z-10">
+                        <button onclick="openWithdrawModal()"
+                            class="three-d-button flex-1 bg-gradient-to-b from-game-accent to-green-700 py-3 rounded-2xl italic-bold text-xs border-t border-white/30 text-white shadow-lg"
+                            style="box-shadow: 0 6px 0 0 #15803d;">Withdraw</button>
+                        <button onclick="switchTab('tasks')"
+                            class="three-d-button flex-1 bg-gradient-to-b from-primary to-[#c2410c] py-3 rounded-2xl italic-bold text-xs border-t border-white/30 text-white shadow-lg"
+                            style="box-shadow: 0 6px 0 0 #9a3412;">Earn PKR</button>
+                    </div>
+                </div>
+
+                <!-- Action Buttons: Spin & Daily Claim -->
+                <div class="grid grid-cols-2 gap-4 mt-2">
+                    <button onclick="openDailyClaimModal()" id="daily-claim-btn"
+                        class="three-d-button bg-gradient-to-br from-game-accent to-emerald-700 p-5 rounded-3xl border border-white/20 shadow-[0_10px_20px_rgba(34,197,94,0.3)] flex flex-col items-center justify-center gap-2 group relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                        <div class="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <span
+                            class="material-symbols-outlined text-4xl text-white drop-shadow-[0_2px_5px_rgba(0,0,0,0.4)] group-hover:scale-110 transition-transform">redeem</span>
+                        <p class="text-[12px] italic-bold text-white uppercase tracking-wider relative z-10">Daily Claim
+                        </p>
+                    </button>
+
+                    <button onclick="openSpinModal()" id="spin-wheel-btn"
+                        class="three-d-button bg-gradient-to-br from-purple-500 to-indigo-700 p-5 rounded-3xl border border-white/20 shadow-[0_10px_20px_rgba(168,85,247,0.3)] flex flex-col items-center justify-center gap-2 group relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                        <div class="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <span
+                            class="material-symbols-outlined text-4xl text-white drop-shadow-[0_2px_5px_rgba(0,0,0,0.4)] group-hover:rotate-180 transition-transform duration-700">casino</span>
+                        <p class="text-[12px] italic-bold text-white uppercase tracking-wider relative z-10">Spin & Win
+                        </p>
+                        <p id="spins-remaining-display"
+                            class="absolute top-3 right-3 text-[10px] bg-black/50 text-white/90 px-2 py-0.5 rounded-full font-bold shadow-inner backdrop-blur-sm border border-white/10">
+                            5 Left</p>
+                    </button>
+                </div>
+
+                <!-- Referral Section -->
+                <div class="bg-black/40 p-6 rounded-[2rem] border border-white/10 shadow-lg relative overflow-hidden">
+                    <div class="absolute -bottom-10 -left-10 size-40 bg-game-blue/30 rounded-full blur-3xl"></div>
+                    <h3 class="text-white italic-bold text-md mb-2 relative z-10">Network Growth</h3>
+                    <p class="text-white/60 text-xs mb-4 relative z-10">Invite friends & earn 15 PKR + 5% commission!</p>
+                    <div
+                        class="flex items-center justify-between bg-indigo-950/50 p-4 rounded-2xl border-2 border-primary/40 border-dashed relative z-10 shadow-inner">
+                        <p id="ref-code-text" class="text-primary italic-bold text-lg tracking-widest">LOADING...</p>
+                        <button onclick="switchTab('share')"
+                            class="size-10 bg-white/10 rounded-xl flex items-center justify-center text-white hover:bg-white/20 transition">
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TASKS VIEW -->
+            <section id="view-tasks" class="tab-content px-4 py-2 space-y-4">
+                <div class="py-2 text-center">
+                    <h1 class="text-white text-3xl italic-bold drop-shadow-lg">Daily <span
+                            class="text-primary">Missions</span></h1>
+                    <p class="text-white/70 text-sm font-medium mt-1">Execute missions to fuel your vault</p>
+                </div>
+
+                <!-- Category Filter -->
+                <div class="flex gap-3 overflow-x-auto py-3 shrink-0 custom-scrollbar px-1">
+                    <button onclick="loadTasks('videos')"
+                        class="category-btn shrink-0 px-6 py-3 rounded-2xl bg-indigo-950/50 border border-indigo-400/30 text-xs italic-bold transition-all text-white/50 shadow-inner category-active"
+                        data-category="videos">Videos</button>
+                    <button onclick="loadTasks('ads')"
+                        class="category-btn shrink-0 px-6 py-3 rounded-2xl bg-indigo-950/50 border border-indigo-400/30 text-xs italic-bold transition-all text-white/50 shadow-inner"
+                        data-category="ads">Ads</button>
+                    <button onclick="loadTasks('social')"
+                        class="category-btn shrink-0 px-6 py-3 rounded-2xl bg-indigo-950/50 border border-indigo-400/30 text-xs italic-bold transition-all text-white/50 shadow-inner"
+                        data-category="social">Social</button>
+                    <button onclick="loadTasks('signup')"
+                        class="category-btn shrink-0 px-6 py-3 rounded-2xl bg-indigo-950/50 border border-indigo-400/30 text-xs italic-bold transition-all text-white/50 shadow-inner"
+                        data-category="signup">Signups</button>
+                    <button onclick="loadTasks('referral')"
+                        class="category-btn shrink-0 px-6 py-3 rounded-2xl bg-indigo-950/50 border border-indigo-400/30 text-xs italic-bold transition-all text-white/50 shadow-inner"
+                        data-category="referral">Members</button>
+                </div>
+
+                <div id="tasks-container" class="space-y-4 pb-24">
+                    <!-- Missions dynamically injected -->
+                </div>
+            </section>
+
+            <!-- SHARE VIEW -->
+            <section id="view-share" class="tab-content px-4 py-4 space-y-6 pb-24">
+                <div class="text-center">
+                    <h1 class="text-white text-3xl italic-bold drop-shadow-lg">Invite <span
+                            class="text-primary">Friends</span></h1>
+                    <p class="text-white/70 text-sm font-medium mt-1">Share your code and earn PKR!</p>
+                </div>
+
+                <!-- Referral Code Card -->
+                <div class="bg-black/40 p-6 rounded-[2rem] border border-white/10 shadow-lg relative overflow-hidden">
+                    <div class="absolute -bottom-10 -left-10 size-40 bg-game-blue/30 rounded-full blur-3xl"></div>
+                    <h3 class="text-white italic-bold text-md mb-3 relative z-10">Your Referral Code</h3>
+                    <div class="flex items-center justify-between bg-indigo-950/50 p-4 rounded-2xl border-2 border-primary/40 border-dashed relative z-10 shadow-inner mb-4">
+                        <p id="share-ref-code" class="text-primary italic-bold text-2xl tracking-widest">LOADING...</p>
+                        <button onclick="copyReferralCode()"
+                            class="size-10 bg-white/10 rounded-xl flex items-center justify-center text-white hover:bg-white/20 transition">
+                            <span class="material-symbols-outlined text-sm">content_copy</span>
+                        </button>
+                    </div>
+                    <p class="text-white/50 text-[10px] font-bold uppercase text-center">Share this code with friends</p>
+                </div>
+
+                <!-- App Link Card -->
+                <div class="bg-black/40 p-6 rounded-[2rem] border border-white/10 shadow-lg relative overflow-hidden">
+                    <h3 class="text-white italic-bold text-md mb-3">App Download Link</h3>
+                    <div class="flex items-center justify-between bg-indigo-950/50 p-4 rounded-2xl border-2 border-indigo-400/30 relative z-10 shadow-inner mb-4">
+                        <p id="share-app-link" class="text-white/70 text-xs truncate flex-1">Loading...</p>
+                        <button onclick="copyAppLink()"
+                            class="size-10 bg-white/10 rounded-xl flex items-center justify-center text-white hover:bg-white/20 transition ml-2">
+                            <span class="material-symbols-outlined text-sm">content_copy</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Social Share Buttons -->
+                <div class="space-y-3">
+                    <h3 class="text-white italic-bold text-md mb-3">Share On</h3>
+                    <div class="grid grid-cols-4 gap-3">
+                        <button onclick="shareToWhatsApp()"
+                            class="flex flex-col items-center gap-2 p-4 bg-[#25D366]/20 rounded-2xl border border-[#25D366]/30 hover:bg-[#25D366]/30 transition">
+                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                            <span class="text-[10px] font-bold text-white">WhatsApp</span>
+                        </button>
+                        <button onclick="shareToFacebook()"
+                            class="flex flex-col items-center gap-2 p-4 bg-[#1877F2]/20 rounded-2xl border border-[#1877F2]/30 hover:bg-[#1877F2]/30 transition">
+                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                            <span class="text-[10px] font-bold text-white">Facebook</span>
+                        </button>
+                        <button onclick="shareToTikTok()"
+                            class="flex flex-col items-center gap-2 p-4 bg-black/40 rounded-2xl border border-white/20 hover:bg-white/10 transition">
+                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="white"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>
+                            <span class="text-[10px] font-bold text-white">TikTok</span>
+                        </button>
+                        <button onclick="shareToTelegram()"
+                            class="flex flex-col items-center gap-2 p-4 bg-[#0088cc]/20 rounded-2xl border border-[#0088cc]/30 hover:bg-[#0088cc]/30 transition">
+                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="#0088cc"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                            <span class="text-[10px] font-bold text-white">Telegram</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Referral Earnings Stats -->
+                <div class="bg-gradient-to-br from-indigo-950/80 to-purple-950/50 p-6 rounded-[2rem] border border-white/10 shadow-lg">
+                    <h3 class="text-white italic-bold text-md mb-4">Network Earnings</h3>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div class="bg-black/30 p-4 rounded-2xl border border-white/10 text-center">
+                            <p class="text-white/50 text-[10px] font-bold uppercase mb-1">Pending</p>
+                            <p id="pending-earnings" class="text-yellow-400 text-2xl italic-bold">0 PKR</p>
+                        </div>
+                        <div class="bg-black/30 p-4 rounded-2xl border border-white/10 text-center">
+                            <p class="text-white/50 text-[10px] font-bold uppercase mb-1">Credited</p>
+                            <p id="credited-earnings" class="text-green-400 text-2xl italic-bold">0 PKR</p>
+                        </div>
+                    </div>
+                    <p class="text-white/60 text-[10px] text-center">Pending earnings will be credited when your referred friends withdraw</p>
+                </div>
+
+                <!-- Referred Users List -->
+                <div class="space-y-3">
+                    <h3 class="text-white italic-bold text-md">Your Network (<span id="referred-count">0</span>)</h3>
+                    <div id="referred-users-list" class="space-y-3">
+                        <!-- Dynamically loaded -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ACCOUNT VIEW -->
+            <section id="view-account" class="tab-content px-4 py-6 space-y-6">
+                <!-- Profile Stats -->
+                <div class="text-center">
+                    <div
+                        class="size-20 mx-auto rounded-full bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center shadow-lg border-4 border-white/20 mb-3">
+                        <span class="material-symbols-outlined text-4xl text-white">person</span>
+                    </div>
+                    <h2 id="account-username" class="text-white text-xl italic-bold drop-shadow-md">@username</h2>
+                    <p id="account-balance" class="text-primary text-sm font-bold mt-1">PKR 0.00</p>
+                </div>
+
+                <!-- Account Menu Options -->
+                <div class="space-y-3" id="account-menu">
+                    <button onclick="openAccountHistory()"
+                        class="w-full flex items-center gap-4 p-4 rounded-2xl bg-indigo-950/50 border-2 border-indigo-400/30 hover:border-primary/50 transition-all group"
+                        style="box-shadow: inset 0 2px 4px 0 rgba(0,0,0,0.5), 0 1px 0 0 rgba(255,255,255,0.1);">
+                        <span
+                            class="material-symbols-outlined text-2xl text-primary group-hover:scale-110 transition-transform">history</span>
+                        <div class="text-left flex-1">
+                            <p class="text-white text-sm italic-bold">Account History</p>
+                            <p class="text-white/40 text-[9px] font-bold uppercase">View your missions & withdrawal
+                                records</p>
+                        </div>
+                        <span class="material-symbols-outlined text-white/30">chevron_right</span>
+                    </button>
+
+                    <button onclick="openWithdrawModal()"
+                        class="w-full flex items-center gap-4 p-4 rounded-2xl bg-indigo-950/50 border-2 border-indigo-400/30 hover:border-primary/50 transition-all group"
+                        style="box-shadow: inset 0 2px 4px 0 rgba(0,0,0,0.5), 0 1px 0 0 rgba(255,255,255,0.1);">
+                        <span
+                            class="material-symbols-outlined text-2xl text-game-accent group-hover:scale-110 transition-transform">account_balance_wallet</span>
+                        <div class="text-left flex-1">
+                            <p class="text-white text-sm italic-bold">Withdraw PKR</p>
+                            <p class="text-white/40 text-[9px] font-bold uppercase">Sundays 9 AM - 12 PM only</p>
+                        </div>
+                        <span class="material-symbols-outlined text-white/30">chevron_right</span>
+                    </button>
+
+                    <button onclick="switchTab('share')"
+                        class="w-full flex items-center gap-4 p-4 rounded-2xl bg-indigo-950/50 border-2 border-indigo-400/30 hover:border-primary/50 transition-all group"
+                        style="box-shadow: inset 0 2px 4px 0 rgba(0,0,0,0.5), 0 1px 0 0 rgba(255,255,255,0.1);">
+                        <span
+                            class="material-symbols-outlined text-2xl text-purple-400 group-hover:scale-110 transition-transform">share</span>
+                        <div class="text-left flex-1">
+                            <p class="text-white text-sm italic-bold">Invite Friends</p>
+                            <p id="account-ref-code" class="text-white/40 text-[9px] font-bold uppercase">Share & Earn
+                            </p>
+                        </div>
+                        <span class="material-symbols-outlined text-white/30">chevron_right</span>
+                    </button>
+
+                    <button onclick="logout()"
+                        class="w-full flex items-center gap-4 p-4 rounded-2xl bg-indigo-950/50 border-2 border-red-500/20 hover:border-red-500/50 transition-all group"
+                        style="box-shadow: inset 0 2px 4px 0 rgba(0,0,0,0.5), 0 1px 0 0 rgba(255,255,255,0.1);">
+                        <span
+                            class="material-symbols-outlined text-2xl text-red-400 group-hover:scale-110 transition-transform">logout</span>
+                        <div class="text-left flex-1">
+                            <p class="text-white text-sm italic-bold">Logout</p>
+                            <p class="text-white/40 text-[9px] font-bold uppercase">Sign out of your account</p>
+                        </div>
+                        <span class="material-symbols-outlined text-white/30">chevron_right</span>
+                    </button>
+                </div>
+
+                <!-- Account History Sub-Section (hidden initially) -->
+                <div id="account-history-section" class="hidden space-y-4">
+                    <button onclick="closeAccountHistory()"
+                        class="flex items-center gap-2 text-white/60 hover:text-white transition-all text-xs font-bold">
+                        <span class="material-symbols-outlined text-sm">arrow_back</span> Back to Account
+                    </button>
+
+                    <h3 class="text-white text-lg italic-bold drop-shadow-md">Account <span
+                            class="text-primary">History</span></h3>
+
+                    <!-- History Category Tabs -->
+                    <div class="flex h-12 items-center justify-center rounded-2xl bg-black/40 p-1.5 border border-white/10"
+                        style="box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);">
+                        <div onclick="switchAccountTab('missions')" id="acc-tab-missions"
+                            class="flex h-full grow items-center justify-center rounded-xl text-white text-xs italic-bold cursor-pointer transition-all"
+                            style="background: linear-gradient(to bottom, #ec5b13, #c2410c); border-top: 1px solid rgba(255,255,255,0.2);">
+                            <span>Tasks</span>
+                        </div>
+                        <div onclick="switchAccountTab('withdrawals')" id="acc-tab-withdrawals"
+                            class="flex h-full grow items-center justify-center rounded-xl text-white/50 text-xs italic-bold cursor-pointer transition-all">
+                            <span>Withdrawals</span>
+                        </div>
+                    </div>
+
+                    <!-- Mission History -->
+                    <div id="account-missions" class="space-y-3 pb-24">
+                        <div id="history-container" class="space-y-3">
+                            <!-- History Dynamically Injected -->
+                        </div>
+                    </div>
+
+                    <!-- Withdrawal History -->
+                    <div id="account-withdrawals" class="space-y-3 pb-24 hidden">
+                        <div id="withdrawal-history-container" class="space-y-3">
+                            <!-- Withdrawal History Dynamically Injected -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Bottom Navigator -->
+        <nav
+            class="flex gap-2 border-t border-white/20 bg-indigo-950/90 backdrop-blur-xl px-4 pb-6 pt-3 shrink-0 relative z-20 shadow-[0_-10px_20px_rgba(0,0,0,0.3)]">
+            <button onclick="switchTab('home')"
+                class="nav-btn flex flex-1 flex-col items-center justify-end gap-1 text-white transition-all"
+                id="nav-home">
+                <span class="material-symbols-outlined text-[24px]"
+                    style="font-variation-settings: 'FILL' 1">house</span>
+                <p class="text-[9px] font-bold uppercase transition-all">Home</p>
+            </button>
+            <button onclick="switchTab('tasks')"
+                class="nav-btn flex flex-1 flex-col items-center justify-end gap-1 text-white/50 hover:text-white transition-all"
+                id="nav-tasks">
+                <span class="material-symbols-outlined text-[24px]">list_alt</span>
+                <p class="text-[9px] font-bold uppercase transition-all">Missions</p>
+            </button>
+            <button onclick="switchTab('share')"
+                class="nav-btn flex flex-1 flex-col items-center justify-end gap-1 text-white/50 hover:text-white transition-all"
+                id="nav-share">
+                <span class="material-symbols-outlined text-[24px]">share</span>
+                <p class="text-[9px] font-bold uppercase transition-all">Share</p>
+            </button>
+            <button onclick="switchTab('account')"
+                class="nav-btn flex flex-1 flex-col items-center justify-end gap-1 text-white/50 hover:text-white transition-all"
+                id="nav-account">
+                <span class="material-symbols-outlined text-[24px]">person</span>
+                <p class="text-[9px] font-bold uppercase transition-all">Account</p>
+            </button>
+        </nav>
+
+        <!-- PROOF MODAL -->
+        <div id="proof-modal"
+            class="fixed inset-0 z-[100] hidden items-center justify-center p-6 bg-black/80 backdrop-blur-sm">
+            <div
+                class="bg-indigo-950 border-2 border-primary rounded-3xl w-full max-w-sm flex flex-col shadow-2xl p-6 relative overflow-hidden">
+                <div class="absolute -top-20 -right-20 size-40 bg-game-blue/40 rounded-full blur-[80px]"></div>
+                <h3 class="text-white italic-bold text-xl mb-1 drop-shadow-lg" id="modal-task-title">Mission Log</h3>
+                <p class="text-white/60 text-[10px] font-bold mb-4 uppercase inline-block" id="modal-task-instr"></p>
+                <input type="hidden" id="current-task-id">
+                <div class="space-y-4 relative z-10">
+                    <label
+                        class="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-indigo-400/50 rounded-2xl bg-black/40 hover:bg-black/60 transition-all cursor-pointer group overflow-hidden shadow-inner">
+                        <span id="upload-icon"
+                            class="material-symbols-outlined text-4xl text-primary/70 group-hover:text-primary transition-colors">cloud_upload</span>
+                        <p id="file-name"
+                            class="text-[9px] font-black italic text-white/40 mt-2 uppercase text-center px-4">Evidence
+                            Screenshot</p>
+                        <input type="file" id="proof-ss" class="hidden" accept="image/*" onchange="previewFile(this)" />
+                    </label>
+                    <div class="flex gap-3">
+                        <button onclick="closeModal()"
+                            class="flex-1 py-3 rounded-2xl bg-white/10 text-white italic-bold text-[11px] shadow-lg border border-white/20">Abort</button>
+                        <button id="modal-submit-btn" onclick="submitTaskProof()"
+                            class="three-d-button flex-1 py-3 rounded-2xl bg-gradient-to-b from-primary to-[#c2410c] text-white italic-bold text-[11px] border-t border-white/30"
+                            style="box-shadow: 0 6px 0 0 #9a3412;">Upload</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPIN WHEEL MODAL -->
+        <div id="spin-modal"
+            class="fixed inset-0 z-[100] hidden items-center justify-center p-6 bg-black/90 backdrop-blur-md">
+            <div
+                class="flex flex-col items-center relative w-full max-w-sm bg-indigo-950/90 rounded-[2.5rem] border border-white/20 p-6 shadow-2xl relative overflow-hidden">
+                <div
+                    class="absolute -top-10 -right-10 size-48 bg-gradient-to-br from-purple-500/30 to-game-blue/40 rounded-full blur-[50px]">
+                </div>
+
+                <div class="text-center relative z-10 mb-6">
+                    <span class="material-symbols-outlined text-5xl text-purple-400 drop-shadow-md mb-2">casino</span>
+                    <h2 class="text-white text-3xl italic-bold drop-shadow-md">SPIN <span
+                            class="text-purple-400">&</span> WIN</h2>
+                    <p class="text-white/60 text-[10px] font-bold uppercase mt-1">Spin to unlock vault treasures!</p>
+                </div>
+
+                <div class="relative flex justify-center items-center w-full mb-8 z-10">
+                    <div class="wheel-pointer"></div>
+                    <div id="wheel" class="spin-wheel">
+                        <!-- Wheel Text Overlays -->
+                        <div
+                            class="absolute inset-0 rounded-full text-[11px] font-black pointer-events-none text-white drop-shadow-md shadow-black">
+                            <div class="absolute top-0 bottom-0 left-0 right-0 flex justify-center py-4"
+                                style="transform: rotate(0deg);"><span>1 PKR</span></div>
+                            <div class="absolute top-0 bottom-0 left-0 right-0 flex justify-center py-4"
+                                style="transform: rotate(45deg);"><span>1.5 PKR</span></div>
+                            <div class="absolute top-0 bottom-0 left-0 right-0 flex justify-center py-4"
+                                style="transform: rotate(90deg);"><span>3 PKR</span></div>
+                            <div class="absolute top-0 bottom-0 left-0 right-0 flex justify-center py-4"
+                                style="transform: rotate(135deg);"><span>5 PKR</span></div>
+                            <div class="absolute top-0 bottom-0 left-0 right-0 flex justify-center py-4"
+                                style="transform: rotate(180deg);"><span>10 PKR</span></div>
+                            <div class="absolute top-0 bottom-0 left-0 right-0 flex justify-center py-4"
+                                style="transform: rotate(225deg);"><span>50 PKR</span></div>
+                            <div class="absolute top-0 bottom-0 left-0 right-0 flex justify-center py-4"
+                                style="transform: rotate(270deg);"><span>150 PKR</span></div>
+                            <div class="absolute top-0 bottom-0 left-0 right-0 flex justify-center py-4"
+                                style="transform: rotate(315deg);"><span>TRY AGAIN</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-indigo-950/80 border border-white/20 p-4 rounded-3xl w-full text-center mb-6 shadow-inner z-10 relative">
+                    <p id="spin-result-text"
+                        class="text-white text-md italic-bold tracking-widest text-primary drop-shadow-md">Awaiting
+                        Spin...</p>
+                </div>
+
+                <div class="flex gap-4 w-full z-10 relative">
+                    <button onclick="closeSpinModal()"
+                        class="flex-1 py-4 bg-white/10 rounded-2xl text-white italic-bold border border-white/20 hover:bg-white/20 transition-all text-xs">Close</button>
+                    <button id="trigger-spin-btn" onclick="triggerSpin()"
+                        class="three-d-button flex-[2] py-4 rounded-2xl bg-gradient-to-b from-purple-500 to-game-purple text-white italic-bold text-sm border-t border-white/30"
+                        style="box-shadow: 0 6px 0 0 #3b0764;">SPIN NOW</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAILY CLAIM MODAL -->
+        <div id="daily-claim-modal"
+            class="fixed inset-0 z-[100] hidden items-center justify-center p-6 bg-black/90 backdrop-blur-md">
+            <div
+                class="flex flex-col relative w-full max-w-sm bg-indigo-950/90 rounded-[2.5rem] border border-white/20 p-6 shadow-2xl relative overflow-hidden">
+                <div
+                    class="absolute -top-10 -right-10 size-48 bg-gradient-to-br from-game-accent/30 to-emerald-500/20 rounded-full blur-[50px]">
+                </div>
+
+                <div class="text-center relative z-10 mb-6">
+                    <span class="material-symbols-outlined text-5xl text-game-accent drop-shadow-md mb-2">redeem</span>
+                    <h2 class="text-white text-2xl italic-bold drop-shadow-md">DAILY <span
+                            class="text-game-accent">REWARD</span></h2>
+                    <p class="text-white/60 text-[10px] font-bold uppercase mt-1">Claim 7 days in a row for a 25 PKR
+                        Jackpot!</p>
+                </div>
+
+                <div class="grid grid-cols-4 gap-2 mb-6 relative z-10" id="streak-days-container">
+                    <!-- Javascript will inject 7 days here -->
+                </div>
+
+                <div class="flex gap-4 w-full relative z-10">
+                    <button onclick="closeDailyClaimModal()"
+                        class="flex-1 py-4 bg-white/10 rounded-2xl text-white italic-bold border border-white/20 hover:bg-white/20 transition-all text-xs">Close</button>
+                    <button id="confirm-claim-btn" onclick="confirmDailyClaim()"
+                        class="three-d-button flex-[2] py-4 rounded-2xl bg-gradient-to-b from-game-accent to-emerald-700 text-white italic-bold text-sm border-t border-white/30"
+                        style="box-shadow: 0 6px 0 0 #15803d;">CLAIM NOW</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- WITHDRAW MODAL -->
+        <div id="withdraw-modal"
+            class="fixed inset-0 z-[100] hidden items-center justify-center p-6 bg-black/90 backdrop-blur-md overflow-y-auto">
+            <div
+                class="flex flex-col relative w-full max-w-sm bg-indigo-950/90 rounded-[2.5rem] border border-white/20 p-6 shadow-2xl overflow-hidden my-auto">
+                <div
+                    class="absolute -top-10 -left-10 size-48 bg-gradient-to-br from-game-accent/30 to-game-blue/20 rounded-full blur-[50px]">
+                </div>
+
+                <div class="text-center relative z-10 mb-5">
+                    <span
+                        class="material-symbols-outlined text-5xl text-game-accent drop-shadow-md mb-2">account_balance_wallet</span>
+                    <h2 class="text-white text-2xl italic-bold drop-shadow-md">WITHDRAW <span
+                            class="text-game-accent">PKR</span></h2>
+                    <p class="text-white/60 text-[9px] font-bold uppercase mt-1">Available Sundays 9 AM - 12 PM only</p>
+                    <p class="text-white/40 text-[8px] font-bold uppercase mt-0.5">Min: 200 PKR · Max: 10,000 PKR ·
+                        Processed in 24 Hrs</p>
+                </div>
+
+                <div class="space-y-3 relative z-10">
+                    <div class="space-y-1">
+                        <label class="text-white/90 text-[10px] italic-bold ml-1">Amount (PKR)</label>
+                        <div class="relative">
+                            <input type="number" id="withdraw-amount" min="200" max="10000"
+                                class="w-full h-12 px-4 rounded-xl bg-indigo-950/50 border-2 border-indigo-400/30 text-white placeholder:text-white/20 focus:outline-none focus:border-primary/70 font-bold italic"
+                                style="box-shadow: inset 0 2px 4px 0 rgba(0,0,0,0.5), 0 1px 0 0 rgba(255,255,255,0.1);"
+                                placeholder="e.g. 500">
+                            <span
+                                class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-white/30 text-xl">payments</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-white/90 text-[10px] italic-bold ml-1">Payment Method</label>
+                        <div class="relative">
+                            <select id="withdraw-method"
+                                class="w-full h-12 px-4 rounded-xl bg-indigo-950/50 border-2 border-indigo-400/30 text-white focus:outline-none focus:border-primary/70 font-bold italic appearance-none cursor-pointer"
+                                style="box-shadow: inset 0 2px 4px 0 rgba(0,0,0,0.5), 0 1px 0 0 rgba(255,255,255,0.1);">
+                                <option value="" disabled selected class="text-white/20">Select Method</option>
+                                <option value="Easypaisa">Easypaisa</option>
+                                <option value="JazzCash">JazzCash</option>
+                                <option value="UPaisa">UPaisa</option>
+                            </select>
+                            <span
+                                class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-white/30 text-xl pointer-events-none">expand_more</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="space-y-1">
+                            <label class="text-white/90 text-[10px] italic-bold ml-1">Account Title</label>
+                            <input type="text" id="withdraw-title"
+                                class="w-full h-12 px-4 rounded-xl bg-indigo-950/50 border-2 border-indigo-400/30 text-white placeholder:text-white/20 focus:outline-none focus:border-primary/70 font-bold italic text-sm"
+                                style="box-shadow: inset 0 2px 4px 0 rgba(0,0,0,0.5), 0 1px 0 0 rgba(255,255,255,0.1);"
+                                placeholder="Full Name">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-white/90 text-[10px] italic-bold ml-1">Account Number</label>
+                            <input type="text" id="withdraw-number"
+                                class="w-full h-12 px-4 rounded-xl bg-indigo-950/50 border-2 border-indigo-400/30 text-white placeholder:text-white/20 focus:outline-none focus:border-primary/70 font-bold italic text-sm"
+                                style="box-shadow: inset 0 2px 4px 0 rgba(0,0,0,0.5), 0 1px 0 0 rgba(255,255,255,0.1);"
+                                placeholder="03XXXXXXXXX">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-white/90 text-[10px] italic-bold ml-1">Security Location (Required)</label>
+                        <button onclick="fetchLocation()" id="fetch-location-btn"
+                            class="w-full h-12 px-4 rounded-xl bg-indigo-950/50 border-2 border-indigo-400/30 text-white/40 font-bold italic text-sm flex items-center justify-between cursor-pointer hover:border-primary/50 transition-all"
+                            style="box-shadow: inset 0 2px 4px 0 rgba(0,0,0,0.5), 0 1px 0 0 rgba(255,255,255,0.1);">
+                            <span id="location-text" class="truncate">Tap to fetch your location</span>
+                            <span class="material-symbols-outlined text-xl text-primary ml-2">my_location</span>
+                        </button>
+                        <input type="hidden" id="withdraw-location" value="">
+                    </div>
+
+                    <div class="flex gap-3 mt-2">
+                        <button onclick="closeWithdrawModal()"
+                            class="flex-1 py-3 rounded-2xl bg-white/10 text-white italic-bold text-[11px] shadow-lg border border-white/20">Cancel</button>
+                        <button id="withdraw-submit-btn" onclick="submitWithdraw()"
+                            class="three-d-button flex-[2] py-3 rounded-2xl bg-gradient-to-b from-game-accent to-green-700 text-white italic-bold text-[11px] border-t border-white/30"
+                            style="box-shadow: 0 6px 0 0 #15803d;">Submit Withdraw</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Background Elements -->
+        <div class="fixed inset-0 pointer-events-none z-[-1] opacity-30">
+            <div class="absolute top-[10%] left-[-10%] w-64 h-64 bg-primary rounded-full blur-[100px]"></div>
+            <div class="absolute bottom-[10%] right-[-10%] w-80 h-80 bg-game-blue rounded-full blur-[120px]"></div>
+        </div>
+    </div>
+
+    <script src="js/toast.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
